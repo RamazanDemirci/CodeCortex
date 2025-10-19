@@ -1,0 +1,42 @@
+[
+  {
+    "label": "Code Analyst",
+    "value": "rag_collection_code_analyst",
+    "description": "Analyzes and refactors code."
+  },
+  {
+    "label": "Blender Code Writer",
+    "value": "rag_collection_blender_code_writer",
+    "description": "Generates Python scripts for Blender."
+  },
+  {
+    "label": "CGDP Architect",
+    "value": "rag_collection_cgdp_architect",
+    "description": "Provides technical answers about the CGDP protocol."
+  },
+  {
+    "label": "Context Ingestor",
+    "value": "rag_collection_context_ingestor",
+    "description": "Learns and summarizes documents."
+  },
+  {
+    "label": "Orchestrator",
+    "value": "rag_collection_orchestrator",
+    "description": "Main planner and decision-maker for CodeCortex. Stores its specific context."
+  },
+  {
+    "label": "CodeCortex Principles",
+    "value": "rag_collection_codecortex_principles",
+    "description": "Core principles, manifestos, and overarching architectural guidelines for CodeCortex."
+  },
+  {
+    "label": "CodeCortex Tools",
+    "value": "rag_collection_tool_definitions",
+    "description": "Definitions and usage details for all available tools in the CodeCortex ecosystem."
+  },
+  {
+    "label": "Archetype Summaries",
+    "value": "rag_collection_archetype_summaries",
+    "description": "Brief overviews and purposes of all available archetypes."
+  }
+]

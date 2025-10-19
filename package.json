@@ -1,0 +1,241 @@
+{
+  "name": "codecortex",
+  "displayName": "CodeCortex",
+  "description": "Proje bağlamınızı anlayan, RAG (Retrieval-Augmented Generation) tabanlı yapay zeka destekli kod asistanı. Kod tabanınız hakkında sorular sorun ve geliştirme süreçlerinizi hızlandırın.",
+  "version": "1.0.0",
+  "publisher": "masterpiecespace",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/RamazanDemirci/CodeCortex.git"
+  },
+  "homepage": "https://github.com/RamazanDemirci/CodeCortex#readme",
+  "bugs": {
+    "url": "https://github.com/RamazanDemirci/CodeCortex/issues"
+  },
+  "icon": "images/icon.png",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Machine Learning",
+    "Programming Languages",
+    "Other",
+    "AI"
+  ],
+  "keywords": [
+    "ai",
+    "llm",
+    "rag",
+    "gemini",
+    "openai",
+    "assistant",
+    "coding",
+    "code-generation"
+  ],
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onView:codecortex.managementPanel"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "codecortex.ask",
+        "title": "CodeCortex: Ask Active Archetype"
+      },
+      {
+        "command": "codecortex.syncContext",
+        "title": "CodeCortex: Sync Context (Makefile)"
+      },
+      {
+        "command": "codecortex.initializeArchetype",
+        "title": "CodeCortex: Initialize Archetype in Project..."
+      },
+      {
+        "command": "codecortex.askWithRag",
+        "title": "CodeCortex: Ask with RAG (Project Context)"
+      },
+      {
+        "command": "codecortex.getFileContent",
+        "title": "CodeCortex (Internal): Get File Content"
+      },
+      {
+        "command": "codecortex.getProjectStructure",
+        "title": "CodeCortex (Internal): Get Project Structure"
+      },
+      {
+        "command": "codecortex.runTerminalCommand",
+        "title": "CodeCortex (Internal): Run Terminal Command"
+      },
+      {
+        "command": "codecortex.commitAiChanges",
+        "title": "CodeCortex: Commit Staged AI Changes"
+      },
+      {
+        "command": "codecortex.startRepositoryScan",
+        "title": "CodeCortex: Start Repository Symbol Scan"
+      },
+      {
+        "command": "codecortex.rag.addDirectoryRecursively",
+        "title": "CodeCortex: Add Directory to RAG DB..."
+      },
+      {
+        "command": "codecortex.rag.queryWithInput",
+        "title": "CodeCortex: Query RAG with Input..."
+      },
+      {
+        "command": "codecortex.openManagementPanel",
+        "title": "CodeCortex: Bilgi Tabanını Yönet"
+      }
+    ],
+    "configuration": {
+      "title": "CodeCortex",
+      "properties": {
+        "codecortex.llm.provider": {
+          "type": "string",
+          "enum": [
+            "Gemini",
+            "OpenAI"
+          ],
+          "default": "Gemini",
+          "description": "Kullanılacak LLM sağlayıcısını seçin."
+        },
+        "codecortex.llm.agentEndpoint": {
+          "type": "string",
+          "default": "",
+          "description": "Özel/Yerel LLM Agent API Endpoint URL'si (Örn: Azure OpenAI veya Self-Hosted LLM)."
+        },
+        "codecortex.llm.apiKeys": {
+          "type": "object",
+          "description": "Farklı LLM sağlayıcıları için API anahtarları.",
+          "default": {
+            "Gemini": "",
+            "OpenAI": ""
+          },
+          "properties": {
+            "Gemini": {
+              "type": "string",
+              "description": "Gemini için API anahtarı.",
+              "secret": true
+            },
+            "OpenAI": {
+              "type": "string",
+              "description": "OpenAI için API anahtarı.",
+              "secret": true
+            }
+          }
+        },
+        "codecortex.rag": {
+          "type": "object",
+          "title": "RAG Service",
+          "properties": {
+            "serviceUrl": {
+              "type": "string",
+              "default": "http://localhost:8000",
+              "description": "CodeCortex RAG API servisinin çalıştığı URL."
+            },
+            "authToken": {
+              "type": "string",
+              "default": "",
+              "description": "RAG API çağrıları için kullanılacak Bearer Token.",
+              "secret": true
+            }
+          }
+        },
+        "codecortex.sonar.token": {
+          "type": "string",
+          "default": "",
+          "description": "SonarQube sunucusuna erişim için kullanılacak kişisel API token'ı."
+        }
+      }
+    },
+    "keybindings": [
+      {
+        "command": "codecortex.syncContext",
+        "key": "ctrl+alt+g",
+        "mac": "cmd+alt+g"
+      },
+      {
+        "command": "codecortex.ask",
+        "key": "ctrl+alt+a",
+        "mac": "cmd+alt+a",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "codecortex.initializeArchetype",
+        "key": "ctrl+alt+i",
+        "mac": "cmd+alt+i",
+        "when": "explorerViewletVisible"
+      },
+      {
+        "command": "codecortex.askWithRag",
+        "key": "ctrl+alt+r",
+        "mac": "cmd+alt+r",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "codecortex.commitAiChanges",
+        "key": "ctrl+alt+h",
+        "mac": "cmd+alt+h",
+        "when": "editorTextFocus"
+      }
+    ]
+  },
+  "scripts": {
+    "compile": "tsc",
+    "watch": "tsc --watch",
+    "webpack": "webpack --mode production",
+    "webpack:watch": "webpack --watch",
+    "bundle": "pnpm run webpack",
+    "vscode:prepublish": "pnpm run bundle",
+    "package": "pnpm vsce package --no-dependencies",
+    "publish": "pnpm vsce publish --no-dependencies"
+  },
+  "pnpm": {
+    "overrides": {
+      "undici": "6.19.2"
+    }
+  },
+  "devDependencies": {
+    "@babel/core": "^7.28.4",
+    "@babel/preset-env": "^7.28.3",
+    "@commitlint/cli": "latest",
+    "@pmmmwh/react-refresh-webpack-plugin": "^0.6.0",
+    "@tensorflow-models/universal-sentence-encoder": "^1.3.3",
+    "@tensorflow/tfjs-node": "^4.20.0",
+    "@types/lodash": "^4.17.16",
+    "@types/node": "^18.19.10",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "@types/vscode": "^1.80.0",
+    "@types/ws": "^8.18.1",
+    "@vscode/vsce": "^3.6.2",
+    "copy-webpack-plugin": "^13.0.0",
+    "css-loader": "^7.1.2",
+    "esbuild": "^0.25.11",
+    "react-refresh": "^0.17.0",
+    "sass": "^1.77.8",
+    "sass-loader": "^16.0.5",
+    "style-loader": "^4.0.0",
+    "ts-loader": "^9.5.4",
+    "typescript": "^5.5.3",
+    "webpack": "^5.93.0",
+    "webpack-cli": "^6.0.1",
+    "webpack-node-externals": "^3.0.0"
+  },
+  "dependencies": {
+    "axios": "^1.7.2",
+    "chromadb": "^3.0.17",
+    "dotenv": "^16.4.5",
+    "dotenv-webpack": "^8.1.0",
+    "form-data": "^4.0.4",
+    "install": "^0.13.0",
+    "lodash": "^4.17.21",
+    "memoize-one": "^6.0.0",
+    "npm": "^11.6.2",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "ws": "^8.18.1",
+    "yarn": "^1.22.22"
+  }
+}
